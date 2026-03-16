@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extract Characters</title>
+    <script>
+        function extractCharacters(str, num) {
+            if (str.length >= num) {
+                return str.substring(0, num);
+            } else {
+                return str;
+            }
+        }
+
+        function handleExtract() {
+            let inputString = document.getElementById("inputString").value;
+            let numberOfCharacters = parseInt(document.getElementById("numCharacters").value);
+
+            let extractedString = extractCharacters(inputString, numberOfCharacters);
+            document.getElementById("result").innerText = "Extracted characters: " + extractedString;
+        }
+    </script>
+</head>
+<body>
+
+<h2>Extract Characters</h2>
+<p>Enter a string and specify the number of characters to extract:</p>
+
+<input type="text" id="inputString" placeholder="Enter a string"><br><br>
+<input type="number" id="numCharacters" placeholder="Number of characters"><br><br>
+<button onclick="handleExtract()">Extract</button><br><br>
+<p id="result"></p>
+
+</body>
+</html>
